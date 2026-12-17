@@ -1,0 +1,14 @@
+{
+  "name": "BODY MENTOR AI",
+  "short_name": "BODY MENTOR",
+  "description": "Персональный помощник для тренировок, питания и прогресса",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d141b",
+  "theme_color": "#101820",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="BODY MENTOR AI — персональный помощник для тренировок, питания и прогресса.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>BODY MENTOR AI</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">BM</div>
+      <div class="brand-copy"><strong>BODY MENTOR <span>AI</span></strong><small>ТВОЙ ПУТЬ К РЕЗУЛЬТАТУ</small></div>
+      <button class="avatar" id="profileShortcut" aria-label="Профиль">Т</button>
+    </header>
+
+    <main>
+      <section class="view active" id="homeView">
+        <div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div>
+        <h1>Привет! <span class="accent">Начнём?</span></h1>
+        <p class="muted">Маленькие действия каждый день создают большой результат.</p>
+        <div class="goal-card">
+          <div class="goal-top"><span>ТВОЯ ЦЕЛЬ</span><span class="status-dot">● Активна</span></div>
+          <div class="goal-number"><strong id="goalCurrent">65</strong><span>кг</span><i>→</i><strong id="goalTarget">75</strong><span>кг</span></div>
+          <div class="progress-track"><div id="goalBar" class="progress-fill"></div></div>
+          <div class="goal-foot"><span id="goalCaption">Стартовая точка · 65 кг</span><button class="text-btn" data-open="profile">Изменить</button></div>
+        </div>
+        <div class="section-head"><h2>Сегодня</h2><span class="date-label" id="todayLabel"></span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-icon">⚡</div><small>КАЛОРИИ</small><strong id="caloriesToday">0</strong><span>из <b id="calorieTarget">2400</b> ккал</span></article>
+          <article class="stat-card"><div class="stat-icon">🥚</div><small>БЕЛОК</small><strong id="proteinToday">0 г</strong><span>из <b id="proteinTarget">120 г</b></span></article>
+          <article class="stat-card"><div class="stat-icon">💧</div><small>ВОДА</small><strong id="waterToday">0 мл</strong><span>ориентир 2000 мл</span></article>
+          <article class="stat-card"><div class="stat-icon">🏋️</div><small>ТРЕНИРОВКА</small><strong id="workoutToday">0</strong><span>занятий сегодня</span></article>
+        </div>
+        <div class="section-head"><h2>Быстрые действия</h2></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-open="training"><span>＋</span><b>Тренировка</b><small>Записать занятие</small></button>
+          <button class="quick-card" data-open="nutrition"><span>＋</span><b>Приём пищи</b><small>Добавить еду</small></button>
+          <button class="quick-card" data-open="progress"><span>＋</span><b>Вес</b><small>Обновить результат</small></button>
+          <button class="quick-card" data-open="coach"><span>✦</span><b>Наставник</b><small>Получить подсказку</small></button>
+        </div>
+        <div class="note-card"><span>✦</span><div><b>Совет дня</b><p>Старайся повышать нагрузку постепенно и оставляй время на восстановление. Регулярность важнее идеального дня.</p></div></div>
+      </section>
+
+      <section class="view" id="trainingView">
+        <div class="eyebrow">ДВИЖЕНИЕ И СИЛА</div><h1>Тренировки</h1><p class="muted">Записывай занятия и отслеживай регулярность.</p>
+        <div class="panel">
+          <h2>Добавить тренировку</h2>
+          <label>Тип занятия<select id="workoutType"><option>Силовая</option><option>Кардио</option><option>Мобильность / растяжка</option><option>Прогулка</option></select></label>
+          <div class="form-row"><label>Минуты<input id="workoutMinutes" type="number" min="1" value="35"></label><label>Самочувствие<select id="workoutFeeling"><option>Хорошее</option><option>Среднее</option><option>Низкая энергия</option></select></label></div>
+          <label>Заметка (необязательно)<input id="workoutNote" placeholder="Например: гантели, ноги и спина"></label>
+          <button class="primary-btn" id="saveWorkout">Сохранить тренировку</button>
+        </div>
+        <div class="section-head"><h2>История занятий</h2></div><div id="workoutList" class="entry-list"></div>
+        <div class="info-box">Подсказка: если чувствуешь боль, головокружение или необычное недомогание, останови занятие. План тренировок должен учитывать здоровье и уровень подготовки.</div>
+      </section>
+
+      <section class="view" id="nutritionView">
+        <div class="eyebrow">ЕДА И ВОССТАНОВЛЕНИЕ</div><h1>Питание</h1><p class="muted">Пока записываем продукты вручную. Это тестовый дневник, не медицинская диета.</p>
+        <div class="nutrition-summary">
+          <div><small>КАЛОРИИ СЕГОДНЯ</small><strong id="nutritionCalories">0</strong><span>ккал</span></div>
+          <div><small>БЕЛОК</small><strong id="nutritionProtein">0</strong><span>г</span></div>
+        </div>
+        <div class="panel">
+          <h2>Добавить продукт или блюдо</h2>
+          <label>Название<input id="foodName" placeholder="Например: овсянка с молоком"></label>
+          <div class="form-row"><label>Калории, ккал<input id="foodCalories" type="number" min="0" placeholder="350"></label><label>Белок, г<input id="foodProtein" type="number" min="0" placeholder="15"></label></div>
+          <button class="primary-btn" id="saveFood">Добавить в дневник</button>
+        </div>
+        <div class="section-head"><h2>Сегодняшний дневник</h2></div><div id="foodList" class="entry-list"></div>
+        <div class="info-box">Значения калорий и белка вводи с упаковки или из проверенной базы продуктов. Целевые показатели в профиле — ориентиры, их нужно уточнять по динамике и состоянию здоровья.</div>
+      </section>
+
+      <section class="view" id="progressView">
+        <div class="eyebrow">ТВОЯ ДИНАМИКА</div><h1>Прогресс</h1><p class="muted">Записывай вес в похожих условиях, например утром.</p>
+        <div class="panel">
+          <h2>Записать вес</h2>
+          <label>Текущий вес, кг<input id="weightInput" type="number" min="20" max="350" step="0.1" placeholder="65"></label>
+          <label>Заметка (необязательно)<input id="weightNote" placeholder="Самочувствие, комментарий"></label>
+          <button class="primary-btn" id="saveWeight">Сохранить вес</button>
+        </div>
+        <div class="section-head"><h2>История веса</h2></div><div id="weightList" class="entry-list"></div>
+        <div class="info-box">Вес естественно колеблется. Оценивай тенденцию за несколько недель, а не одно измерение.</div>
+      </section>
+
+      <section class="view" id="coachView">
+        <div class="eyebrow">ТВОЙ ЦИФРОВОЙ ПОМОЩНИК</div><h1>Наставник <span class="accent">AI</span></h1>
+        <p class="muted">В этой бесплатной версии советы работают локально по простым правилам. Подключённой AI-модели пока нет.</p>
+        <div class="coach-card"><div class="coach-orb">✦</div><h2>С чего начнём?</h2><p>Выбери тему — получишь практический ориентир.</p>
+          <div class="coach-actions">
+            <button data-tip="mass">Набор массы</button><button data-tip="loss">Похудение</button><button data-tip="energy">Мало энергии</button><button data-tip="plateau">Нет прогресса</button>
+          </div>
+          <div class="coach-answer" id="coachAnswer">Здесь появится рекомендация. При медицинских вопросах обратись к врачу или профильному специалисту.</div>
+        </div>
+      </section>
+
+      <section class="view" id="profileView">
+        <div class="eyebrow">ПЕРСОНАЛЬНЫЕ НАСТРОЙКИ</div><h1>Мой профиль</h1><p class="muted">Данные хранятся на этом устройстве в браузере.</p>
+        <div class="panel">
+          <h2>Основные данные</h2>
+          <label>Имя<input id="userName" placeholder="Как к тебе обращаться"></label>
+          <div class="form-row"><label>Возраст<input id="userAge" type="number" min="14" max="100" value="33"></label><label>Рост, см<input id="userHeight" type="number" min="100" max="250" value="180"></label></div>
+          <div class="form-row"><label>Текущий вес, кг<input id="userWeight" type="number" min="20" max="350" step="0.1" value="65"></label><label>Целевой вес, кг<input id="userTarget" type="number" min="20" max="350" step="0.1" value="75"></label></div>
+          <label>Моя цель<select id="userGoal"><option value="gain">Набор мышечной массы</option><option value="loss">Похудение</option><option value="maintain">Поддержание веса</option><option value="endurance">Выносливость и общая форма</option></select></label>
+          <label>Уровень активности<select id="userActivity"><option value="low">Низкий</option><option value="moderate" selected>Умеренный</option><option value="high">Высокий</option></select></label>
+          <button class="primary-btn" id="saveProfile">Сохранить профиль</button>
+        </div>
+        <div class="panel danger-panel"><h2>Данные приложения</h2><p class="muted">Экспортируй резервную копию перед очисткой браузера или сменой устройства.</p><div class="form-row"><button class="secondary-btn" id="exportData">Экспорт данных</button><button class="secondary-btn" id="resetData">Сбросить данные</button></div></div>
+        <p class="tiny muted">Тестовая версия. Не заменяет врача, диетолога или квалифицированного тренера. Не используй рекомендации для лечения заболеваний.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-item active" data-tab="home"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-item" data-tab="training"><span>✣</span><small>Тренировки</small></button>
+      <button class="nav-item" data-tab="nutrition"><span>◉</span><small>Питание</small></button>
+      <button class="nav-item" data-tab="progress"><span>↗</span><small>Прогресс</small></button>
+      <button class="nav-item" data-tab="coach"><span>✦</span><small>Наставник</small></button>
+    </nav>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
